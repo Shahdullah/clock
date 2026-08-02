@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="baseline"
+        android:layout_marginTop="24dp">
+
+        <TextView
+            android:id="@+id/stopwatchText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="80sp"
+            android:textColor="?attr/colorOnSurface"
+            android:fontFamily="sans-serif-light" />
+
+        <TextView
+            android:id="@+id/millisText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text=".00"
+            android:textSize="40sp"
+            android:textColor="?attr/colorPrimary"
+            android:fontFamily="sans-serif-light" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="36dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLap"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:text="Lap"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            app:cornerRadius="28dp"
+            android:paddingHorizontal="32dp"
+            android:enabled="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStart"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginStart="20dp"
+            android:text="Start"
+            android:paddingHorizontal="40dp"
+            app:cornerRadius="28dp" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lapList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="24dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
+
+</LinearLayout>

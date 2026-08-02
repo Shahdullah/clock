@@ -1,0 +1,80 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build & Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaterialClock-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      # ── Release build on version tags ──────────────────────────────────────
+      - name: Build release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Get tag name
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: tag
+        run: echo "TAG_NAME=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Rename release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mv app/build/outputs/apk/release/app-release.apk \
+             app/build/outputs/apk/release/MaterialClock-${{ steps.tag.outputs.TAG_NAME }}.apk
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Material Clock ${{ steps.tag.outputs.TAG_NAME }}"
+          body: |
+            ## Material Clock ${{ steps.tag.outputs.TAG_NAME }}
+
+            ### Installation
+            Download the APK below and install it on your Android device (API 26+).
+            You may need to enable *Install from unknown sources* in your device settings.
+
+            ### What's in this release
+            - Material You dynamic colour (Android 12+)
+            - Full alarm management with label editing & repeat days
+            - Foreground-service alarm sound (no media leaks)
+            - Working snooze (10 min) from notification and lock screen
+            - Stopwatch with Material 3 colours and lap tracking
+            - Countdown timer with circular progress and presets
+            - World clock with day/night indicator
+            - Bedtime schedule with sleep duration calculator
+            - Light & dark theme support
+          files: app/build/outputs/apk/release/MaterialClock-${{ steps.tag.outputs.TAG_NAME }}.apk
+          draft: false
+          prerelease: false

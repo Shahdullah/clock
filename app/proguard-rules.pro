@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keepclassmembers class * extends androidx.room.RoomDatabase { ** INSTANCE; }
+-keep class com.example.materialclock.data.** { *; }
